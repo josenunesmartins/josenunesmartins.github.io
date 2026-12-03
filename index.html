@@ -17,7 +17,7 @@
     (function () {
       var l = null;
       try { l = localStorage.getItem('lang'); } catch (e) {}
-      if (l !== 'pt' && l !== 'en') l = (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+      if (l !== 'pt' && l !== 'en') l = 'en'; // English is always the default
       document.documentElement.lang = l;
     })();
   </script>
