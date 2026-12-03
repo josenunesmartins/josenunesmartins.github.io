@@ -21,7 +21,7 @@
       document.documentElement.lang = l;
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=5">
+  <link rel="stylesheet" href="style.css?v=6">
 </head>
 <body>
 
@@ -321,9 +321,39 @@
       <p>© <span id="year">2026</span> José Martins · <a href="https://www.linkedin.com/in/josenunesmartins">LinkedIn</a></p>
     </footer>
 
-    <div class="lang-toggle" role="group" aria-label="Language / Língua">
-      <button type="button" data-set-lang="pt" aria-label="Português">PT</button>
-      <button type="button" data-set-lang="en" aria-label="English">EN</button>
+    <div class="floating">
+      <!-- CV chatbot: only shown where /api/chat exists (Vercel), never on GitHub Pages -->
+      <section class="chat-panel" id="chat-panel" hidden aria-label="CV assistant">
+        <div class="chat-head">
+          <strong><span lang="en">Ask about José's CV</span><span lang="pt">Pergunte sobre o CV do José</span></strong>
+          <button type="button" class="chat-close" id="chat-close" aria-label="Close / Fechar">×</button>
+        </div>
+        <div class="chat-log" id="chat-log" aria-live="polite">
+          <div class="msg bot"><span lang="en">Hi! I answer questions about José's experience, skills and projects, based on his CV. What would you like to know?</span><span lang="pt">Olá! Respondo a perguntas sobre a experiência, as competências e os projetos do José, com base no CV dele. O que quer saber?</span></div>
+        </div>
+        <div class="chat-suggest" id="chat-suggest">
+          <button type="button" lang="en">What has he delivered at FanDuel?</button>
+          <button type="button" lang="en">Is he certified in Scrum?</button>
+          <button type="button" lang="pt">O que entregou na FanDuel?</button>
+          <button type="button" lang="pt">Tem certificação em Scrum?</button>
+        </div>
+        <form class="chat-form" id="chat-form">
+          <input id="chat-input" type="text" maxlength="600" autocomplete="off" required>
+          <button type="submit"><span lang="en">Send</span><span lang="pt">Enviar</span></button>
+        </form>
+        <p class="chat-note"><span lang="en">AI assistant (Claude). Answers may contain mistakes.</span><span lang="pt">Assistente de IA (Claude). As respostas podem conter erros.</span></p>
+      </section>
+
+      <div class="floating-row">
+        <button type="button" class="chat-btn" id="chat-btn" hidden aria-controls="chat-panel" aria-expanded="false">
+          <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M4 4h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 4v-4H4a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2z"/></svg>
+          <span lang="en">Ask about my CV</span><span lang="pt">Pergunte sobre o CV</span>
+        </button>
+        <div class="lang-toggle" role="group" aria-label="Language / Língua">
+          <button type="button" data-set-lang="pt" aria-label="Português">PT</button>
+          <button type="button" data-set-lang="en" aria-label="English">EN</button>
+        </div>
+      </div>
     </div>
   </main>
 
@@ -354,6 +384,82 @@
       b.addEventListener('click', function () { setLang(b.dataset.setLang); });
     });
     setLang(document.documentElement.lang === 'pt' ? 'pt' : 'en');
+
+    // ---- CV chatbot (Vercel only) ----
+    (function () {
+      var host = location.hostname;
+      if (location.protocol === 'file:' || /github\.io$/.test(host)) return; // GitHub Pages: no backend, no chat
+      var btn = document.getElementById('chat-btn');
+      var panel = document.getElementById('chat-panel');
+      var log = document.getElementById('chat-log');
+      var form = document.getElementById('chat-form');
+      var input = document.getElementById('chat-input');
+      var suggest = document.getElementById('chat-suggest');
+      var history = [];
+      var busy = false;
+      var T = {
+        en: { ph: 'Type your question…', err: 'Sorry, something went wrong. Please try again.', rate: 'Too many questions in a short time. Please try again in a few minutes.', off: 'The assistant is not available right now.' },
+        pt: { ph: 'Escreva a sua pergunta…', err: 'Desculpe, algo correu mal. Tente de novo.', rate: 'Demasiadas perguntas em pouco tempo. Tente de novo dentro de alguns minutos.', off: 'O assistente não está disponível neste momento.' }
+      };
+      function L() { return T[document.documentElement.lang] || T.en; }
+      function syncPlaceholder() { input.placeholder = L().ph; }
+      new MutationObserver(syncPlaceholder).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'] });
+      syncPlaceholder();
+
+      btn.hidden = false;
+      function toggle(open) {
+        panel.hidden = !open;
+        btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if (open) input.focus();
+      }
+      btn.addEventListener('click', function () { toggle(panel.hidden); });
+      document.getElementById('chat-close').addEventListener('click', function () { toggle(false); btn.focus(); });
+
+      function add(role, text) {
+        var d = document.createElement('div');
+        d.className = 'msg ' + (role === 'user' ? 'user' : 'bot');
+        d.textContent = text;
+        log.appendChild(d);
+        log.scrollTop = log.scrollHeight;
+        return d;
+      }
+
+      function ask(q) {
+        q = (q || '').trim();
+        if (!q || busy) return;
+        busy = true;
+        suggest.hidden = true;
+        add('user', q);
+        history.push({ role: 'user', content: q });
+        var wait = add('bot', '…');
+        wait.classList.add('typing');
+        fetch('/api/chat', {
+          method: 'POST',
+          headers: { 'content-type': 'application/json' },
+          body: JSON.stringify({ messages: history.slice(-10) })
+        }).then(function (r) {
+          return r.json().catch(function () { return {}; }).then(function (d) { return { status: r.status, d: d }; });
+        }).then(function (x) {
+          wait.classList.remove('typing');
+          if (x.status === 200 && x.d.reply) {
+            wait.textContent = x.d.reply;
+            history.push({ role: 'assistant', content: x.d.reply });
+          } else {
+            history.pop();
+            wait.textContent = x.status === 429 ? L().rate : x.status === 503 ? L().off : L().err;
+            wait.classList.add('error');
+          }
+        }).catch(function () {
+          history.pop();
+          wait.classList.remove('typing');
+          wait.textContent = L().err;
+          wait.classList.add('error');
+        }).then(function () { busy = false; log.scrollTop = log.scrollHeight; });
+      }
+
+      form.addEventListener('submit', function (e) { e.preventDefault(); var q = input.value; input.value = ''; ask(q); });
+      suggest.querySelectorAll('button').forEach(function (b) { b.addEventListener('click', function () { ask(b.textContent); }); });
+    })();
 
     // The address is never written in the HTML: it is assembled from reversed parts only when clicked.
     document.querySelectorAll('a.email').forEach(function (a) {
