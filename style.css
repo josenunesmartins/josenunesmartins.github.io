@@ -144,11 +144,14 @@ footer { border-top: 1px solid var(--rule); padding-top: 16px; font-size: 0.85re
 html[lang="en"] body [lang="pt"],
 html[lang="pt"] body [lang="en"] { display: none !important; }
 
+/* Sticky inside <main>: it floats at the bottom of the screen while scrolling,
+   and its right edge follows the right edge of the content (main's max-width). */
 .lang-toggle {
-  position: fixed;
-  right: 24px;
+  position: sticky;
   bottom: 24px;
   z-index: 10;
+  width: fit-content;
+  margin: 24px 0 0 auto;
   display: flex;
   background: #fff;
   border: 1px solid var(--rule);
@@ -218,7 +221,8 @@ html[lang="pt"] body [lang="en"] { display: none !important; }
 .collapsible[open] .peek { display: none; }
 
 @media (max-width: 860px) {
-  .lang-toggle { right: 16px; bottom: 16px; }
+  /* On phones the sidebar comes after <main>, so the toggle is fixed to the screen instead */
+  .lang-toggle { position: fixed; right: 16px; bottom: 16px; margin: 0; }
   .toggle-hint { display: none; }
 }
 @media print {
