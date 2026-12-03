@@ -22,7 +22,7 @@
       <h2>Contact</h2>
       <ul class="plain">
         <li><a href="https://www.linkedin.com/in/josenunesmartins">linkedin.com/in/josenunesmartins</a></li>
-        <li><a href="mailto:josenunesmartins@gmail.com">josenunesmartins@gmail.com</a></li>
+        <li><a class="email" href="#" data-u="snitramsenunesoj" data-d="moc.liamg" title="Send me an email">josenunesmartins<img class="at" src="assets/at.svg" alt="(at)" width="14" height="14">gmail.com</a></li>
         <li>Lisbon, Portugal</li>
       </ul>
     </section>
@@ -195,6 +195,16 @@
       <p>© <span id="year">2026</span> José Martins · <a href="https://www.linkedin.com/in/josenunesmartins">LinkedIn</a></p>
     </footer>
   </main>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    // The address is never written in the HTML: it is assembled from reversed parts only when clicked.
+    document.querySelectorAll('a.email').forEach(function (a) {
+      a.addEventListener('click', function (e) {
+        e.preventDefault();
+        var r = function (s) { return s.split('').reverse().join(''); };
+        window.location.href = 'mai' + 'lto:' + r(a.dataset.u) + String.fromCharCode(64) + r(a.dataset.d);
+      });
+    });
+  </script>
 </body>
 </html>

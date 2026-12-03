@@ -67,6 +67,8 @@ a:hover { color: var(--text); }
 .sidebar li { margin-bottom: 6px; }
 .sidebar a { color: var(--text); word-break: break-word; }
 
+.at { display: inline-block; width: 0.95em; height: 0.95em; vertical-align: -0.12em; margin: 0 1px; }
+
 .chevron li { padding-left: 16px; position: relative; }
 .chevron li::before { content: "›"; position: absolute; left: 0; color: var(--accent); font-weight: 700; }
 
