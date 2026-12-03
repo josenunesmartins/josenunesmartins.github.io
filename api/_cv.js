@@ -96,8 +96,8 @@ CERTIFICATIONS
 - Conflict Management through Emotional Intelligence & LEGO Serious Play, 2018 – Treino Inteligência Emocional
 
 EDUCATION
-- MSc, Computer Science – Universidade de Coimbra, 2008–2009
-- BSc, Computer Science – Universidade de Coimbra, 2000–2008
+- MSc studies in Computer Science (Informatics Engineering) – Universidade de Coimbra, 2008–2009. Attended the master's programme and passed 78 ECTS, but did not complete the internship (estágio), which corresponds to 2 semesters, so the master's degree was not concluded. (The CV/website lists this entry as "MSc, Computer Science"; when asked about it, explain it accurately as described here.)
+- BSc, Computer Science (Licenciatura em Engenharia Informática) – Universidade de Coimbra, 2000–2008. This is his completed degree.
 
 LANGUAGES
 Portuguese – Native; English – Advanced; French – Starter; Spanish – Basic comprehension; Italian – Basic comprehension
