@@ -101,12 +101,23 @@ module.exports = async function handler(req, res) {
     const r = await fetch('https://api.anthropic.com/v1/messages', {
       method: 'POST',
       headers,
-      body: JSON.stringify({ model: MODEL, max_tokens: MAX_TOKENS, system: SYSTEM, messages }),
+      body: JSON.stringify({
+        model: MODEL,
+        max_tokens: MAX_TOKENS,
+        // Prompt caching: the rules + CV (~3k tokens) are identical on every request,
+        // so they are cached for 5 minutes; follow-up questions read them at a fraction of the cost.
+        system: [{ type: 'text', text: SYSTEM, cache_control: { type: 'ephemeral' } }],
+        messages,
+      }),
     });
     const data = await r.json().catch(() => null);
     if (!r.ok || !data) {
       console.error('Claude API error', r.status, data && data.error);
       return res.status(502).json({ error: 'upstream_error' });
+    }
+    if (data.usage) {
+      const u = data.usage;
+      console.log('tokens', { in: u.input_tokens, cache_write: u.cache_creation_input_tokens, cache_read: u.cache_read_input_tokens, out: u.output_tokens });
     }
     let reply = (data.content || [])
       .filter((b) => b.type === 'text')
