@@ -442,7 +442,7 @@
         }).then(function (x) {
           wait.classList.remove('typing');
           if (x.status === 200 && x.d.reply) {
-            wait.textContent = x.d.reply;
+            wait.textContent = x.d.reply.replace(/\*\*(.+?)\*\*/g, '$1').replace(/^#+\s*/gm, ''); // drop stray markdown
             history.push({ role: 'assistant', content: x.d.reply });
           } else {
             history.pop();
