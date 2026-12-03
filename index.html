@@ -21,13 +21,10 @@
       document.documentElement.lang = l;
     })();
   </script>
-  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
 </head>
 <body>
-  <div class="lang-toggle" role="group" aria-label="Language / Língua">
-    <button type="button" data-set-lang="pt" aria-label="Português">PT</button>
-    <button type="button" data-set-lang="en" aria-label="English">EN</button>
-  </div>
+  <button type="button" class="lang-fab" id="lang-fab"></button>
 
   <aside class="sidebar">
     <img class="photo" src="assets/jose-martins.jpg" alt="José Martins" width="180" height="180">
@@ -345,12 +342,14 @@
       document.querySelector('meta[name="description"]').setAttribute('content', META[l].desc);
       document.querySelectorAll('a.email').forEach(function (a) { a.title = META[l].email; });
       document.querySelector('.photo').alt = META[l].photo;
-      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-        b.setAttribute('aria-pressed', b.dataset.setLang === l ? 'true' : 'false');
-      });
+      // The button always offers the other language.
+      var fab = document.getElementById('lang-fab');
+      fab.textContent = l === 'en' ? 'PT' : 'EN';
+      fab.setAttribute('aria-label', l === 'en' ? 'Ver em português' : 'View in English');
+      fab.title = fab.getAttribute('aria-label');
     }
-    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
-      b.addEventListener('click', function () { setLang(b.dataset.setLang); });
+    document.getElementById('lang-fab').addEventListener('click', function () {
+      setLang(document.documentElement.lang === 'en' ? 'pt' : 'en');
     });
     setLang(document.documentElement.lang === 'pt' ? 'pt' : 'en');
 
