@@ -12,24 +12,38 @@
   <meta property="og:image" content="https://josenunesmartins.github.io/assets/jose-martins.jpg">
   <link rel="canonical" href="https://josenunesmartins.github.io/">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='50' fill='%23CBD3CE'/><text x='50' y='66' font-size='46' text-anchor='middle' font-family='Arial' fill='%232F2F2F'>JM</text></svg>">
+  <script>
+    // Pick the language before the page paints, to avoid a flash of the wrong one.
+    (function () {
+      var l = null;
+      try { l = localStorage.getItem('lang'); } catch (e) {}
+      if (l !== 'pt' && l !== 'en') l = (navigator.language || '').toLowerCase().indexOf('pt') === 0 ? 'pt' : 'en';
+      document.documentElement.lang = l;
+    })();
+  </script>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
+  <div class="lang-toggle" role="group" aria-label="Language / Língua">
+    <button type="button" data-set-lang="pt" aria-label="Português">PT</button>
+    <button type="button" data-set-lang="en" aria-label="English">EN</button>
+  </div>
+
   <aside class="sidebar">
-    <img class="photo" src="assets/jose-martins.jpg" alt="Portrait of José Martins" width="180" height="180">
+    <img class="photo" src="assets/jose-martins.jpg" alt="José Martins" width="180" height="180">
 
     <section>
-      <h2>Contact</h2>
+      <h2><span lang="en">Contact</span><span lang="pt">Contacto</span></h2>
       <ul class="plain">
         <li><a href="https://www.linkedin.com/in/josenunesmartins">linkedin.com/in/josenunesmartins</a></li>
-        <li><a class="email" href="#" data-u="snitramsenunesoj" data-d="moc.liamg" title="Send me an email">josenunesmartins<img class="at" src="assets/at.svg" alt="(at)" width="14" height="14">gmail.com</a></li>
-        <li>Lisbon, Portugal</li>
+        <li><a class="email" href="#" data-u="snitramsenunesoj" data-d="moc.liamg">josenunesmartins<img class="at" src="assets/at.svg" alt="(at)" width="14" height="14">gmail.com</a></li>
+        <li><span lang="en">Lisbon, Portugal</span><span lang="pt">Lisboa, Portugal</span></li>
       </ul>
     </section>
 
     <section>
-      <h2>Key skills</h2>
-      <ul class="chevron">
+      <h2><span lang="en">Key skills</span><span lang="pt">Competências</span></h2>
+      <ul class="chevron" lang="en">
         <li>Project &amp; Program Delivery Ownership</li>
         <li>Cross-Functional Stakeholder Mgmt.</li>
         <li>Agile Delivery (Scrum &amp; Kanban) Facilitation</li>
@@ -39,35 +53,52 @@
         <li>Team Building &amp; Talent Growth</li>
         <li>Business &amp; Leadership Storytelling</li>
       </ul>
+      <ul class="chevron" lang="pt">
+        <li>Gestão e entrega de projetos e programas</li>
+        <li>Gestão de stakeholders multidisciplinares</li>
+        <li>Facilitação de entrega ágil (Scrum e Kanban)</li>
+        <li>Gestão de riscos, dependências e fornecedores</li>
+        <li>Tomada de decisão estruturada e analítica</li>
+        <li>Planeamento de roadmaps e releases</li>
+        <li>Construção de equipas e desenvolvimento de talento</li>
+        <li>Storytelling de negócio e liderança</li>
+      </ul>
     </section>
 
     <section>
-      <h2>Certifications</h2>
+      <h2><span lang="en">Certifications</span><span lang="pt">Certificações</span></h2>
       <ul class="certs">
-        <li><strong>Pedagogical Competences Certificate (CCP)</strong> <span>2026 · Alamedas Office / IEFP</span></li>
+        <li><strong><span lang="en">Pedagogical Competences Certificate (CCP)</span><span lang="pt">Certificado de Competências Pedagógicas (CCP)</span></strong> <span>2026 · Alamedas Office / IEFP</span></li>
         <li><strong>Professional Scrum Master I</strong> <span>2022 · scrum.org</span></li>
         <li><strong>Positive Leadership Program</strong> <span>2021 · Happiness Business School</span></li>
         <li><strong>Product Owner Workshop</strong> <span>2020 · Learning Tree International</span></li>
-        <li><strong>Conflict Mgmt. through EI &amp; LEGO Serious Play</strong> <span>2018 · Treino Inteligência Emocional</span></li>
+        <li><strong><span lang="en">Conflict Mgmt. through EI &amp; LEGO Serious Play</span><span lang="pt">Gestão de Conflitos com IE e LEGO Serious Play</span></strong> <span>2018 · Treino Inteligência Emocional</span></li>
       </ul>
     </section>
 
     <section>
-      <h2>Education</h2>
+      <h2><span lang="en">Education</span><span lang="pt">Formação académica</span></h2>
       <ul class="certs">
-        <li><strong>MSc, Computer Science</strong> <span>Universidade de Coimbra · 2008–2009</span></li>
-        <li><strong>BSc, Computer Science</strong> <span>Universidade de Coimbra · 2000–2008</span></li>
+        <li><strong><span lang="en">MSc, Computer Science</span><span lang="pt">Mestrado em Engenharia Informática</span></strong> <span>Universidade de Coimbra · 2008–2009</span></li>
+        <li><strong><span lang="en">BSc, Computer Science</span><span lang="pt">Licenciatura em Engenharia Informática</span></strong> <span>Universidade de Coimbra · 2000–2008</span></li>
       </ul>
     </section>
 
     <section>
-      <h2>Languages</h2>
-      <ul class="plain">
+      <h2><span lang="en">Languages</span><span lang="pt">Línguas</span></h2>
+      <ul class="plain" lang="en">
         <li>Portuguese — Native</li>
         <li>English — Advanced</li>
         <li>French — Starter</li>
         <li>Spanish — Basic comprehension</li>
         <li>Italian — Basic comprehension</li>
+      </ul>
+      <ul class="plain" lang="pt">
+        <li>Português — Nativo</li>
+        <li>Inglês — Avançado</li>
+        <li>Francês — Iniciação</li>
+        <li>Espanhol — Compreensão básica</li>
+        <li>Italiano — Compreensão básica</li>
       </ul>
     </section>
   </aside>
@@ -76,71 +107,138 @@
     <header>
       <img class="photo-mobile" src="assets/jose-martins.jpg" alt="" width="96" height="96">
       <h1>José Eduardo Bastos Nunes Martins</h1>
-      <p class="role">Engineering Manager | Project &amp; Delivery Manager | Cross-Functional Program Lead</p>
+      <p class="role">Engineering Manager | Project &amp; Delivery Manager | <span lang="en">Cross-Functional Program Lead</span><span lang="pt">Líder de Programas Multidisciplinares</span></p>
     </header>
 
     <section>
-      <h2>Summary</h2>
-      <p class="lead">With more than 20 years in technology, the focus has been consistent: own the plan, and deliver the outcome.</p>
-      <p>That means turning ambiguous goals into structured plans, coordinating cross-functional teams and stakeholders, and keeping delivery predictable even as priorities, dependencies, and constraints shift.</p>
-      <p>I've owned delivery roadmaps end-to-end at Blip (for FanDuel) and Talkdesk, coordinating engineering, product, and vendor stakeholders across multi-team initiatives, and taken over teams and workstreams struggling to deliver impact, getting them back on track and on schedule.</p>
-      <p>I'm looking for a role where I can keep doing that: plan the work, manage the risks and dependencies, and be someone my stakeholders and my leadership can rely on to deliver.</p>
+      <h2><span lang="en">Summary</span><span lang="pt">Resumo</span></h2>
+      <div lang="en">
+        <p class="lead">With more than 20 years in technology, the focus has been consistent: own the plan, and deliver the outcome.</p>
+        <p>That means turning ambiguous goals into structured plans, coordinating cross-functional teams and stakeholders, and keeping delivery predictable even as priorities, dependencies, and constraints shift.</p>
+        <p>I've owned delivery roadmaps end-to-end at Blip (for FanDuel) and Talkdesk, coordinating engineering, product, and vendor stakeholders across multi-team initiatives, and taken over teams and workstreams struggling to deliver impact, getting them back on track and on schedule.</p>
+        <p>I'm looking for a role where I can keep doing that: plan the work, manage the risks and dependencies, and be someone my stakeholders and my leadership can rely on to deliver.</p>
+      </div>
+      <div lang="pt">
+        <p class="lead">Ao longo de mais de 20 anos em tecnologia, o foco tem sido sempre o mesmo: ser dono do plano e entregar o resultado.</p>
+        <p>Isso significa transformar objetivos ambíguos em planos estruturados, coordenar equipas e stakeholders de várias áreas e manter a entrega previsível, mesmo quando as prioridades, as dependências e as restrições mudam.</p>
+        <p>Na Blip (para a FanDuel) e na Talkdesk fui responsável por roadmaps de entrega de ponta a ponta, coordenando engenharia, produto e fornecedores em iniciativas com várias equipas. Também assumi equipas e frentes de trabalho com dificuldade em gerar impacto e voltei a pô-las no rumo e dentro dos prazos.</p>
+        <p>Procuro uma função onde possa continuar a fazer isso: planear o trabalho, gerir riscos e dependências e ser alguém em quem os stakeholders e a liderança podem confiar para entregar.</p>
+      </div>
     </section>
 
+    <details class="collapsible">
+      <summary>
+        <div class="summary-row">
+        <h2><span lang="en">Key project &amp; program delivery highlights</span><span lang="pt">Destaques de projetos e programas</span></h2>
+        <span class="badge">4</span>
+        <span class="toggle-hint"><span class="when-closed"><span lang="en">Show</span><span lang="pt">Mostrar</span></span><span class="when-open"><span lang="en">Hide</span><span lang="pt">Esconder</span></span></span>
+        <svg class="chev" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </div>
+        <ul class="peek" aria-hidden="true">
+          <li>FanDuel: NFL Season Readiness</li>
+          <li>FanDuel: Regulatory Reporting</li>
+          <li>FanDuel: OpenBet Governance</li>
+          <li>Talkdesk: Named License Entitlement</li>
+        </ul>
+      </summary>
+
+      <div class="collapsible-body">
+        <article class="card">
+          <h3>FanDuel: NFL Season Readiness Programme</h3>
+          <div lang="en">
+            <p class="context">Cross-functional delivery initiative involving Engineering, Product, SRE and OpenBet</p>
+            <ul>
+              <li>Designed and maintained an integrated delivery plan across multiple workstreams, including with external 3rd party OpenBet.</li>
+              <li>Identified critical dependencies affecting season readiness, and owned the mitigation plan for each one of them.</li>
+              <li>Maintained coordination between internal engineering teams and external vendor stakeholders.</li>
+              <li>Introduced delivery visibility mechanisms (risk mapping, delivery roadmap, initiative definition and tracking) to track delivery, risks and emerging issues, and ensured operational readiness activities ahead of the NFL season.</li>
+            </ul>
+          </div>
+          <div lang="pt">
+            <p class="context">Iniciativa de entrega multidisciplinar com Engenharia, Produto, SRE e OpenBet</p>
+            <ul>
+              <li>Desenhei e mantive um plano de entrega integrado para várias frentes de trabalho, incluindo o fornecedor externo OpenBet.</li>
+              <li>Identifiquei as dependências críticas para a preparação da época e fui responsável pelo plano de mitigação de cada uma.</li>
+              <li>Mantive a coordenação entre as equipas internas de engenharia e os stakeholders do fornecedor.</li>
+              <li>Introduzi mecanismos de visibilidade da entrega (mapa de riscos, roadmap de entrega, definição e acompanhamento de iniciativas) para seguir a entrega, os riscos e os problemas emergentes, e garanti a prontidão operacional antes da época da NFL.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>FanDuel: Regulatory Reporting — <span lang="en">Stabilisation &amp; Observability</span><span lang="pt">Estabilização e Observabilidade</span></h3>
+          <div lang="en">
+            <p class="context">Cross-functional stabilisation initiative across Stargate, Engineering, and Regulatory/Reg Reporting stakeholders</p>
+            <ul>
+              <li>Designed and maintained an end-to-end stabilisation plan covering monitoring, alerting, and dashboards for Regulatory Reporting ahead of NFL season start.</li>
+              <li>Identified critical root causes behind recurring reporting incidents, and owned the mitigation plan and process to catch new ones before they escalated.</li>
+              <li>Coordinated across 5 teams initially involved in the Reg Reporting incident process, consolidating ownership down to 3 and growing Stargate's role in the process.</li>
+              <li>Introduced delivery visibility mechanisms (incident dashboards, MTTR tracking) to track stability metrics and ensured operational readiness ahead of the NFL season.</li>
+            </ul>
+          </div>
+          <div lang="pt">
+            <p class="context">Iniciativa de estabilização multidisciplinar entre a Stargate, Engenharia e os stakeholders de Regulatory Reporting</p>
+            <ul>
+              <li>Desenhei e mantive um plano de estabilização de ponta a ponta, com monitorização, alertas e dashboards para o Regulatory Reporting, antes do arranque da época da NFL.</li>
+              <li>Identifiquei as causas de fundo dos incidentes recorrentes de reporting e fui responsável pelo plano de mitigação e pelo processo para apanhar novos incidentes antes de escalarem.</li>
+              <li>Coordenei as 5 equipas inicialmente envolvidas no processo de incidentes, consolidei a responsabilidade em 3 e reforcei o papel da Stargate no processo.</li>
+              <li>Introduzi mecanismos de visibilidade (dashboards de incidentes, acompanhamento do MTTR) para seguir as métricas de estabilidade e garanti a prontidão operacional antes da época da NFL.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>FanDuel: OpenBet <span lang="en">Operational Partnership &amp; Governance</span><span lang="pt">— Parceria Operacional e Governação</span></h3>
+          <div lang="en">
+            <p class="context">Cross-company operational governance initiative between FanDuel (Stargate) and OpenBet (Dev, SRE, and Management)</p>
+            <ul>
+              <li>Designed and maintained the operational governance model as main point of contact between FanDuel and OpenBet across Dev, SRE, and Management.</li>
+              <li>Identified recurring alignment gaps in OpenBet support incidents, and owned the mitigation plan to improve OpenBet's response and resolution.</li>
+              <li>Coordinated internal FanDuel stakeholders and external OpenBet counterparts on all operational topics.</li>
+              <li>Introduced delivery visibility mechanisms (a Jira dashboard and a shared wiki radar) to track emerging and ongoing topics and ensured consistent operational alignment between the two organisations.</li>
+            </ul>
+          </div>
+          <div lang="pt">
+            <p class="context">Iniciativa de governação operacional entre empresas: FanDuel (Stargate) e OpenBet (Dev, SRE e Gestão)</p>
+            <ul>
+              <li>Desenhei e mantive o modelo de governação operacional, como principal ponto de contacto entre a FanDuel e a OpenBet nas áreas de Dev, SRE e Gestão.</li>
+              <li>Identifiquei falhas de alinhamento recorrentes nos incidentes de suporte da OpenBet e fui responsável pelo plano para melhorar a resposta e a resolução.</li>
+              <li>Coordenei os stakeholders internos da FanDuel e os interlocutores da OpenBet em todos os temas operacionais.</li>
+              <li>Introduzi mecanismos de visibilidade (um dashboard em Jira e um radar partilhado na wiki) para seguir os temas emergentes e em curso, e garanti um alinhamento operacional consistente entre as duas organizações.</li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="card">
+          <h3>Talkdesk: Named License Entitlement System</h3>
+          <div lang="en">
+            <p class="context">Cross-functional delivery initiative between Engineering and Product, integrated with the invoicing platform</p>
+            <ul>
+              <li>Designed and maintained the delivery plan for a Named License Entitlement system spanning Engineering and Product workstreams.</li>
+              <li>Identified critical dependencies between license allocation logic and the existing invoicing platform, and owned the integration requirements end-to-end.</li>
+              <li>Coordinated Engineering and Product teams throughout scoping, design, and delivery to keep the system aligned with business needs.</li>
+              <li>Introduced the entitlement system as a new delivery mechanism, giving the business real control over which named licenses a given customer was entitled to.</li>
+            </ul>
+          </div>
+          <div lang="pt">
+            <p class="context">Iniciativa de entrega multidisciplinar entre Engenharia e Produto, integrada com a plataforma de faturação</p>
+            <ul>
+              <li>Desenhei e mantive o plano de entrega de um sistema de atribuição de licenças nominais, com frentes de Engenharia e Produto.</li>
+              <li>Identifiquei as dependências críticas entre a lógica de atribuição de licenças e a plataforma de faturação existente, e fui responsável pelos requisitos de integração de ponta a ponta.</li>
+              <li>Coordenei as equipas de Engenharia e Produto no âmbito, no desenho e na entrega, para manter o sistema alinhado com as necessidades do negócio.</li>
+              <li>O novo sistema deu ao negócio controlo real sobre as licenças nominais a que cada cliente tinha direito.</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </details>
+
     <section>
-      <h2>Key project &amp; program delivery highlights</h2>
-
-      <article class="card">
-        <h3>FanDuel: NFL Season Readiness Programme</h3>
-        <p class="context">Cross-functional delivery initiative involving Engineering, Product, SRE and OpenBet</p>
-        <ul>
-          <li>Designed and maintained an integrated delivery plan across multiple workstreams, including with external 3rd party OpenBet.</li>
-          <li>Identified critical dependencies affecting season readiness, and owned the mitigation plan for each one of them.</li>
-          <li>Maintained coordination between internal engineering teams and external vendor stakeholders.</li>
-          <li>Introduced delivery visibility mechanisms (risk mapping, delivery roadmap, initiative definition and tracking) to track delivery, risks and emerging issues, and ensured operational readiness activities ahead of the NFL season.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>FanDuel: Regulatory Reporting — Stabilisation &amp; Observability</h3>
-        <p class="context">Cross-functional stabilisation initiative across Stargate, Engineering, and Regulatory/Reg Reporting stakeholders</p>
-        <ul>
-          <li>Designed and maintained an end-to-end stabilisation plan covering monitoring, alerting, and dashboards for Regulatory Reporting ahead of NFL season start.</li>
-          <li>Identified critical root causes behind recurring reporting incidents, and owned the mitigation plan and process to catch new ones before they escalated.</li>
-          <li>Coordinated across 5 teams initially involved in the Reg Reporting incident process, consolidating ownership down to 3 and growing Stargate's role in the process.</li>
-          <li>Introduced delivery visibility mechanisms (incident dashboards, MTTR tracking) to track stability metrics and ensured operational readiness ahead of the NFL season.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>FanDuel: OpenBet Operational Partnership &amp; Governance</h3>
-        <p class="context">Cross-company operational governance initiative between FanDuel (Stargate) and OpenBet (Dev, SRE, and Management)</p>
-        <ul>
-          <li>Designed and maintained the operational governance model as main point of contact between FanDuel and OpenBet across Dev, SRE, and Management.</li>
-          <li>Identified recurring alignment gaps in OpenBet support incidents, and owned the mitigation plan to improve OpenBet's response and resolution.</li>
-          <li>Coordinated internal FanDuel stakeholders and external OpenBet counterparts on all operational topics.</li>
-          <li>Introduced delivery visibility mechanisms (a Jira dashboard and a shared wiki radar) to track emerging and ongoing topics and ensured consistent operational alignment between the two organisations.</li>
-        </ul>
-      </article>
-
-      <article class="card">
-        <h3>Talkdesk: Named License Entitlement System</h3>
-        <p class="context">Cross-functional delivery initiative between Engineering and Product, integrated with the invoicing platform</p>
-        <ul>
-          <li>Designed and maintained the delivery plan for a Named License Entitlement system spanning Engineering and Product workstreams.</li>
-          <li>Identified critical dependencies between license allocation logic and the existing invoicing platform, and owned the integration requirements end-to-end.</li>
-          <li>Coordinated Engineering and Product teams throughout scoping, design, and delivery to keep the system aligned with business needs.</li>
-          <li>Introduced the entitlement system as a new delivery mechanism, giving the business real control over which named licenses a given customer was entitled to.</li>
-        </ul>
-      </article>
-    </section>
-
-    <section>
-      <h2>Work experience</h2>
+      <h2><span lang="en">Work experience</span><span lang="pt">Experiência profissional</span></h2>
 
       <article class="job">
-        <div class="job-head"><h3>Engineering Manager — Blip.pt</h3><span class="dates">Nov 2023 – Jun 2026</span></div>
-        <ul>
+        <div class="job-head"><h3>Engineering Manager — Blip.pt</h3><span class="dates"><span lang="en">Nov 2023 – Jun 2026</span><span lang="pt">nov 2023 – jun 2026</span></span></div>
+        <ul lang="en">
           <li>Built a Delivery Team from scratch, personally onboarding every new hire and shaping a culture of trust and accountability from day one, so the team stayed collaborative and transparent as operational load and delivery scope increased.</li>
           <li>Introduced a Dual-Track Delivery Model to run discovery and delivery in parallel, giving the team the planning structure to ship critical FanDuel features for the NFL and MLB on schedule.</li>
           <li>Managed KTLO work alongside the roadmap, so operational stability never came at the cost of forward delivery progress.</li>
@@ -148,11 +246,19 @@
           <li>Mapped and optimised team workflows end-to-end, using flow metrics (burndown/burnup charts, lead time and cycle time) to drive continuous improvement decisions, tracked through Jira and displayed on Jellyfish.</li>
           <li>Led the strategic vendor relationships supporting the team's roadmap, keeping external partnerships aligned with what the program actually needed to deliver.</li>
         </ul>
+        <ul lang="pt">
+          <li>Construí uma equipa de entrega de raiz, fiz pessoalmente o onboarding de cada pessoa e criei desde o primeiro dia uma cultura de confiança e responsabilidade, para que a equipa se mantivesse colaborativa e transparente à medida que a carga operacional e o âmbito cresciam.</li>
+          <li>Introduzi um modelo de entrega Dual-Track, com descoberta e entrega em paralelo, que deu à equipa a estrutura de planeamento para entregar a tempo funcionalidades críticas da FanDuel para a NFL e a MLB.</li>
+          <li>Geri o trabalho de KTLO em paralelo com o roadmap, para que a estabilidade operacional nunca travasse a entrega.</li>
+          <li>Reduzi o risco operacional com melhor observabilidade dos serviços, baixando o MTTR dos incidentes e dando à equipa visibilidade mais cedo sobre os problemas, antes de afetarem a entrega.</li>
+          <li>Mapeei e otimizei os fluxos de trabalho da equipa de ponta a ponta, com métricas de fluxo (burndown/burnup, lead time e cycle time) acompanhadas em Jira e Jellyfish, para orientar decisões de melhoria contínua.</li>
+          <li>Liderei as relações estratégicas com fornecedores que suportavam o roadmap, mantendo as parcerias alinhadas com o que o programa precisava de entregar.</li>
+        </ul>
       </article>
 
       <article class="job">
-        <div class="job-head"><h3>Engineering Manager — Talkdesk</h3><span class="dates">Sep 2021 – Sep 2023</span></div>
-        <ul>
+        <div class="job-head"><h3>Engineering Manager — Talkdesk</h3><span class="dates"><span lang="en">Sep 2021 – Sep 2023</span><span lang="pt">set 2021 – set 2023</span></span></div>
+        <ul lang="en">
           <li>Owned delivery across multiple engineering teams and product domains supporting cloud-based customer experience solutions, coordinating the roadmaps of 3 different teams across the tenure.</li>
           <li>Planned and drove end-to-end automation of the provisioning process, connecting it directly to the invoicing platform so provisioning triggered automatically instead of depending on a manual step that had been slowing delivery down.</li>
           <li>Coordinated between Engineering and Product to scope, design, and deliver a Named License Entitlement system tied into the invoicing platform.</li>
@@ -161,32 +267,56 @@
           <li>Facilitated Scrum events and coached teams on Agile practices (Scrum, DoR/DoD, GTD, among others) alongside other Agile Coaches, focused on removing impediments and strengthening the team's ability to deliver.</li>
           <li>Managed risk and dependencies across workstreams by staying close to team health and engagement, fostering a culture of accountability rather than just tracking delivery numbers.</li>
         </ul>
+        <ul lang="pt">
+          <li>Fui responsável pela entrega de várias equipas de engenharia e domínios de produto em soluções cloud de experiência de cliente, coordenando os roadmaps de 3 equipas ao longo do período.</li>
+          <li>Planeei e conduzi a automação de ponta a ponta do processo de provisionamento, ligando-o diretamente à plataforma de faturação, para que deixasse de depender de um passo manual que atrasava a entrega.</li>
+          <li>Coordenei Engenharia e Produto no âmbito, desenho e entrega de um sistema de licenças nominais integrado com a plataforma de faturação.</li>
+          <li>Mantive as equipas com alto desempenho através de planeamento estruturado, gestão de desempenho e feedback contínuo, com um âmbito realista e as pessoas preparadas para cumprir os compromissos.</li>
+          <li>Trabalhei de perto com Product Managers e Tech Leads para equilibrar compromissos de entrega, restrições técnicas e prioridades de negócio, garantindo alinhamento e previsibilidade num contexto organizacional em mudança.</li>
+          <li>Facilitei os eventos de Scrum e acompanhei as equipas em práticas ágeis (Scrum, DoR/DoD, GTD, entre outras) com outros Agile Coaches, focado em remover impedimentos e reforçar a capacidade de entrega.</li>
+          <li>Geri riscos e dependências entre frentes de trabalho mantendo-me próximo da saúde e do envolvimento das equipas, com uma cultura de responsabilidade e não apenas de números de entrega.</li>
+        </ul>
       </article>
 
       <article class="job">
-        <div class="job-head"><h3>Telecom Engineer — Vodafone</h3><span class="dates">Oct 2015 – Sep 2021</span></div>
-        <ul>
+        <div class="job-head"><h3><span lang="en">Telecom Engineer</span><span lang="pt">Engenheiro de Telecomunicações</span> — Vodafone</h3><span class="dates"><span lang="en">Oct 2015 – Sep 2021</span><span lang="pt">out 2015 – set 2021</span></span></div>
+        <ul lang="en">
           <li>As a founding member of a multi-country program team, helped plan and implement a Group-wide Assurance Solution across Vodafone's European operations, coordinating with Engineering, Project Management, and Operations teams across multiple countries.</li>
           <li>Ahead of each country (OpCo) rollout, planned and led the operational readiness workstream, managing the risks and dependencies that determined whether the new monitoring and assurance capabilities could actually be adopted and supported once live.</li>
           <li>Planned and implemented the Support Processes for the solution, integrating them with each OpCo's own processes and building the foundation for sustainable service operations and incident management for the 2nd Line Support Team.</li>
           <li>Acted as the bridge between technical implementation teams and operational stakeholders, so the rollout plan stayed grounded in what operations teams could actually run day to day.</li>
         </ul>
+        <ul lang="pt">
+          <li>Como membro fundador de uma equipa de programa multipaís, ajudei a planear e implementar uma solução de Assurance para todo o Grupo nas operações europeias da Vodafone, em coordenação com equipas de Engenharia, Gestão de Projetos e Operações de vários países.</li>
+          <li>Antes de cada rollout num país (OpCo), planeei e liderei a frente de prontidão operacional, gerindo os riscos e dependências que decidiam se as novas capacidades de monitorização podiam de facto ser adotadas e suportadas depois de entrarem em produção.</li>
+          <li>Planeei e implementei os processos de suporte da solução, integrando-os com os processos de cada OpCo e criando a base para uma operação sustentável e para a gestão de incidentes da equipa de suporte de 2.ª linha.</li>
+          <li>Fiz a ponte entre as equipas técnicas de implementação e os stakeholders operacionais, para que o plano de rollout se mantivesse fiel ao que as operações conseguiam gerir no dia a dia.</li>
+        </ul>
       </article>
 
       <article class="job">
-        <div class="job-head"><h3>System Administrator — tmn | MEO | Altice</h3><span class="dates">Jun 2008 – Sep 2015</span></div>
-        <ul>
+        <div class="job-head"><h3><span lang="en">System Administrator</span><span lang="pt">Administrador de Sistemas</span> — tmn | MEO | Altice</h3><span class="dates"><span lang="en">Jun 2008 – Sep 2015</span><span lang="pt">jun 2008 – set 2015</span></span></div>
+        <ul lang="en">
           <li>Owned the delivery of critical OSS infrastructure projects end to end, from technical design and planning through implementation and into stable operation.</li>
           <li>Planned and drove two major platform migrations without disrupting live NOC operations: HP TeMIP from version 5 to 6, and HP Network Node Manager from 7.53 to 9i, skipping one major version and requiring major catalog data consolidation.</li>
           <li>Planned and delivered a new OSS monitoring layer with Nagios, integrated into the existing alerting and escalation tools, giving the NOC better visibility and faster response without adding operational overhead.</li>
           <li>Worked as part of the NGIN Infrastructure Support Team, delivering infrastructure projects across hardware, databases, and service platforms.</li>
         </ul>
+        <ul lang="pt">
+          <li>Fui responsável pela entrega de projetos críticos de infraestrutura OSS, do desenho técnico e planeamento até à implementação e à operação estável.</li>
+          <li>Planeei e conduzi duas grandes migrações de plataforma sem perturbar a operação do NOC: HP TeMIP da versão 5 para a 6, e HP Network Node Manager da 7.53 para a 9i, saltando uma versão e com uma grande consolidação de dados de catálogo.</li>
+          <li>Planeei e entreguei uma nova camada de monitorização OSS com Nagios, integrada nas ferramentas de alarmística e escalamento existentes, dando ao NOC mais visibilidade e resposta mais rápida sem aumentar a carga operacional.</li>
+          <li>Integrei a equipa de suporte de infraestrutura NGIN, entregando projetos de hardware, bases de dados e plataformas de serviço.</li>
+        </ul>
       </article>
 
       <article class="job">
-        <div class="job-head"><h3>Helpdesk and System Administrator — Onesource</h3><span class="dates">May 2004 – Jun 2008</span></div>
-        <ul>
+        <div class="job-head"><h3><span lang="en">Helpdesk and System Administrator</span><span lang="pt">Helpdesk e Administrador de Sistemas</span> — Onesource</h3><span class="dates"><span lang="en">May 2004 – Jun 2008</span><span lang="pt">mai 2004 – jun 2008</span></span></div>
+        <ul lang="en">
           <li>Performed Helpdesk support for a year before becoming a system-wide System Administrator.</li>
+        </ul>
+        <ul lang="pt">
+          <li>Fiz suporte de helpdesk durante um ano antes de passar a administrador de sistemas.</li>
         </ul>
       </article>
     </section>
@@ -195,8 +325,35 @@
       <p>© <span id="year">2026</span> José Martins · <a href="https://www.linkedin.com/in/josenunesmartins">LinkedIn</a></p>
     </footer>
   </main>
+
   <script>
     document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Language toggle
+    var META = {
+      en: { title: 'José Martins — Engineering Manager | Project & Delivery Manager',
+            desc: 'José Martins — 20+ years in technology. Engineering Manager, Project & Delivery Manager and cross-functional program lead based in Lisbon, Portugal.',
+            email: 'Send me an email', photo: 'Portrait of José Martins' },
+      pt: { title: 'José Martins — Engineering Manager | Project & Delivery Manager',
+            desc: 'José Martins — mais de 20 anos em tecnologia. Engineering Manager, Project & Delivery Manager e líder de programas multidisciplinares, em Lisboa.',
+            email: 'Enviar um email', photo: 'Fotografia de José Martins' }
+    };
+    function setLang(l) {
+      document.documentElement.lang = l;
+      try { localStorage.setItem('lang', l); } catch (e) {}
+      document.title = META[l].title;
+      document.querySelector('meta[name="description"]').setAttribute('content', META[l].desc);
+      document.querySelectorAll('a.email').forEach(function (a) { a.title = META[l].email; });
+      document.querySelector('.photo').alt = META[l].photo;
+      document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+        b.setAttribute('aria-pressed', b.dataset.setLang === l ? 'true' : 'false');
+      });
+    }
+    document.querySelectorAll('[data-set-lang]').forEach(function (b) {
+      b.addEventListener('click', function () { setLang(b.dataset.setLang); });
+    });
+    setLang(document.documentElement.lang === 'pt' ? 'pt' : 'en');
+
     // The address is never written in the HTML: it is assembled from reversed parts only when clicked.
     document.querySelectorAll('a.email').forEach(function (a) {
       a.addEventListener('click', function (e) {
